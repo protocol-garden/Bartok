@@ -50,7 +50,9 @@ export async function createAgentResponseStream({
     async start(controller) {
       try {
         // Call the agent with streaming enabled
-        const responseStream = await openai.responses.create({
+        // The OpenAI SDK typings expect specific fields; use `as any` to
+        // call the responses API with `agent_id` and streaming enabled.
+        const responseStream = await (openai.responses.create as any)({
           agent_id: AGENT_ID,
           input,
           stream: true,
@@ -71,7 +73,8 @@ export async function createAgentResponseStream({
             // Emit text-delta in the format expected by UI message stream
             controller.enqueue({
               type: "text-delta",
-              textDelta,
+              delta: textDelta,
+              id: "agent",
             });
           }
         }
@@ -89,7 +92,8 @@ export async function createAgentResponseStream({
         // Emit error message
         controller.enqueue({
           type: "text-delta",
-          textDelta: "\n\nSorry, I encountered an error processing your request. Please try again.",
+          delta: "\n\nSorry, I encountered an error processing your request. Please try again.",
+          id: "agent-error",
         });
         
         controller.enqueue({

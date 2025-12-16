@@ -193,7 +193,8 @@ export async function POST(request: Request) {
             console.error("Error streaming agent response:", error);
             dataStream.write({
               type: "text-delta",
-              textDelta: "\n\nSorry, I encountered an error processing your request. Please try again.",
+              delta: "\n\nSorry, I encountered an error processing your request. Please try again.",
+              id: "agent-error",
             });
           }
         } else {

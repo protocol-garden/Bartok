@@ -17,7 +17,7 @@ export const chatModel = new MockLanguageModelV2({
       chunks: getResponseChunksByPrompt(prompt),
     }),
     rawCall: { rawPrompt: null, rawSettings: {} },
-  }),
+  }) as any,
 });
 
 export const reasoningModel = new MockLanguageModelV2({
@@ -35,7 +35,7 @@ export const reasoningModel = new MockLanguageModelV2({
       chunks: getResponseChunksByPrompt(prompt, true),
     }),
     rawCall: { rawPrompt: null, rawSettings: {} },
-  }),
+  }) as any,
 });
 
 export const titleModel = new MockLanguageModelV2({
@@ -62,7 +62,7 @@ export const titleModel = new MockLanguageModelV2({
       ],
     }),
     rawCall: { rawPrompt: null, rawSettings: {} },
-  }),
+  }) as any,
 });
 
 export const artifactModel = new MockLanguageModelV2({
@@ -80,5 +80,5 @@ export const artifactModel = new MockLanguageModelV2({
       chunks: getResponseChunksByPrompt(prompt),
     }),
     rawCall: { rawPrompt: null, rawSettings: {} },
-  }),
+  }) as any,
 });

@@ -46,10 +46,11 @@ const createMockModel = (): LanguageModel => {
       return {
         stream: new ReadableStream({
           async start(controller) {
-            for (const word of words) {
+              for (const word of words) {
               controller.enqueue({
                 type: "text-delta",
-                textDelta: `${word} `,
+                delta: `${word} `,
+                id: "1",
               });
               await new Promise((resolve) => {
                 setTimeout(resolve, 10);
@@ -93,14 +94,16 @@ const createMockReasoningModel = (): LanguageModel => {
         async start(controller) {
           controller.enqueue({
             type: "reasoning",
-            textDelta: "Let me think through this step by step... ",
+            delta: "Let me think through this step by step... ",
+            id: "1",
           });
           await new Promise((resolve) => {
             setTimeout(resolve, 10);
           });
           controller.enqueue({
             type: "text-delta",
-            textDelta: "This is a reasoned response.",
+            delta: "This is a reasoned response.",
+            id: "1",
           });
           controller.enqueue({
             type: "finish",
@@ -136,7 +139,8 @@ const createMockTitleModel = (): LanguageModel => {
         start(controller) {
           controller.enqueue({
             type: "text-delta",
-            textDelta: "Test Conversation",
+            delta: "Test Conversation",
+            id: "1",
           });
           controller.enqueue({
             type: "finish",
